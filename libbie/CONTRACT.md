@@ -14,7 +14,7 @@ justified it. This is a demo MVP — all data is authored fixtures. Visual quali
 - Charts: **`recharts`** (installed).
 - `cn()` class helper: `import { cn } from "@/lib/utils"`.
 - Interactive components need `"use client"` at the top of the file.
-- **Do NOT run `npx shadcn add`, do NOT `npm install`, do NOT edit `package.json`, `app/globals.css`, `app/layout.tsx`, or any file outside the paths you are assigned.** All UI primitives you need are already in `@/components/ui/`.
+- **Do NOT run `bunx shadcn add`, do NOT `bun install`, do NOT edit `package.json`, `app/globals.css`, `app/layout.tsx`, or any file outside the paths you are assigned.** All UI primitives you need are already in `@/components/ui/`.
 
 ### Installed shadcn/ui primitives (import from `@/components/ui/<name>`)
 button, card, dialog, tabs, badge, separator, tooltip, progress, switch, input,
@@ -56,7 +56,7 @@ Always label sample data in the UI where relevant (NFR-6): a small "Sample data"
 - Responsive (looks great at 1440px; degrades gracefully to mobile).
 - Accessible: buttons are buttons, focus states, aria labels on icon-only controls.
 - Lucide icons: `import { IconName } from "lucide-react"`.
-- After building, ensure your files have no TypeScript errors (you may run `npx tsc --noEmit` — ignore errors originating only in files you do not own).
+- After building, ensure your files have no TypeScript errors (you may run `bunx tsc --noEmit` — ignore errors originating only in files you do not own).
 
 ## Integration boundary
 The orchestrator assembles the pages. Build the components with the EXACT export names

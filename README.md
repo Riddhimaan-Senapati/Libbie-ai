@@ -27,7 +27,7 @@ cloud API key you choose. Grab the installer for your OS from the latest release
 
 > Installers are built and attached to a GitHub Release by CI (`.github/workflows/release.yml`)
 > whenever a `v*` tag is pushed. If the release list is empty, the maintainer hasn't tagged a
-> build yet, so you can build one yourself with `cd desktop && npm run app:build` (see
+> build yet, so you can build one yourself with `cd desktop && bun run app:build` (see
 > [`desktop/README.md`](desktop/README.md)).
 
 After installing, open **Settings** to pick how you want to run: a local model, a cloud
@@ -98,8 +98,8 @@ authored sample data, clearly labelled in the UI.
 ### Desktop app (from source)
 ```bash
 cd desktop
-npm install
-npm run app:dev        # runs the Tauri app; manages a local llama-server for you
+bun install
+bun run app:dev        # runs the Tauri app; manages a local llama-server for you
 ```
 Then open **Settings** and either point at a local GGUF, paste a cloud API key, or connect
 GitHub. Full walkthrough: [`desktop/README.md`](desktop/README.md).
@@ -107,8 +107,8 @@ GitHub. Full walkthrough: [`desktop/README.md`](desktop/README.md).
 ### Web demo
 ```bash
 cd libbie
-npm install
-npm run dev            # http://localhost:3000  (/ and /demo)
+bun install
+bun run dev            # http://localhost:3000  (/ and /demo)
 ```
 
 ### Engine
@@ -149,7 +149,7 @@ orgs, authorize the token for the org first.
 
 Build installers on the target OS (Tauri does not cross-compile):
 ```bash
-cd desktop && npm run app:build
+cd desktop && bun run app:build
 # artifacts in src-tauri/target/release/bundle/ (nsis/msi, dmg, appimage/deb/rpm)
 ```
 Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds installers for Windows,

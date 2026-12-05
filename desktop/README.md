@@ -51,7 +51,7 @@ lucide-react · self-hosted fonts. Release builds use fat LTO, one codegen unit,
 and abort-on-panic (see `[profile.release]` in `src-tauri/Cargo.toml`).
 
 ## Prerequisites (building from source)
-- **Node ≥ 20** and **Rust ≥ 1.77** (with the platform WebView: WebView2 on Windows,
+- **Bun ≥ 1.4** (package manager and script runner), **Node ≥ 20** and **Rust ≥ 1.77** (with the platform WebView: WebView2 on Windows,
   WebKitGTK on Linux).
 - For **local** inference: a **`llama-server`** binary (llama.cpp). Windows:
   `winget install ggml.llamacpp`; macOS: `brew install llama.cpp`. Auto-detected on first run.
@@ -61,8 +61,8 @@ and abort-on-panic (see `[profile.release]` in `src-tauri/Cargo.toml`).
 
 ```bash
 cd desktop
-npm install
-npm run app:dev        # runs the Tauri app; manages llama-server for you
+bun install
+bun run app:dev        # runs the Tauri app; manages llama-server for you
 ```
 
 Then open **Settings** (gear) and choose one of:
@@ -113,8 +113,8 @@ passwords are held by the Rust core and never returned to the webview.
 ## Build installers
 
 ```bash
-npm run app:build                        # all installers for the current OS
-npm run tauri -- build --bundles nsis    # a single target (e.g. Windows NSIS .exe)
+bun run app:build                        # all installers for the current OS
+bun run tauri -- build --bundles nsis    # a single target (e.g. Windows NSIS .exe)
 ```
 
 Artifacts land in `src-tauri/target/release/bundle/`:
@@ -136,7 +136,7 @@ engines and the Vite dev server:
 llama-server -m models/qwen2.5-0.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 51820
 llama-server -m models/nomic-embed-text-v1.5.Q8_0.gguf --host 127.0.0.1 --port 51821 \
   --embedding --pooling mean
-npm run dev        # http://localhost:1420
+bun run dev        # http://localhost:1420
 ```
 
 In browser mode the client talks to the loopback engines directly and keeps an in-memory index;

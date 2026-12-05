@@ -17,9 +17,9 @@ server components; the client islands are the scroll reveal, the hero micro-demo
 
 ## Run
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
+bun install
+bun run dev      # http://localhost:3000
+bun run build    # production build
 ```
 
 ## Routes

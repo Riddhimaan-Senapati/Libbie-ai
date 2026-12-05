@@ -8,7 +8,7 @@ because the domAnimation feature set has no layout animations.
 
 The Tauri app. Goal: smaller installer, no IPC flooding, no whole-app re-render per token, about
 −650 LOC across Rust and TS. Gates before merge: `cargo fmt --check`,
-`cargo clippy --all-targets -- -D warnings`, `cargo test --lib`, and `npm run build`.
+`cargo clippy --all-targets -- -D warnings`, `cargo test --lib`, and `bun run build`.
 
 Context numbers. Rust is 6,422 LOC across 12 files, of which ~600 LOC are tests. The webview is
 6,668 LOC of TS and TSX across 26 modules. Measured bundle: main chunk 437 KB, GraphView chunk

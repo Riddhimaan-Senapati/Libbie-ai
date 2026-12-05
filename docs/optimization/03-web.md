@@ -7,7 +7,7 @@ app-specific share fell about 55% and 30%.
 
 The Next.js 16 site in `libbie/` plus `shared/demo-data/`. Goal: about one-third of the LOC gone,
 `/demo` first load roughly halved, landing page mostly server-rendered. Gate before merge:
-`npm run build`.
+`bun run build`.
 
 Context numbers. `libbie/` is 6,536 LOC across 62 files. `shared/demo-data/` is 731 LOC, 31.6 KB.
 Measured production first-load JS: `/` is 773 KB raw, `/demo` is 1.27 MB raw. Both routes
