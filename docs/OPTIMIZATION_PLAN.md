@@ -48,7 +48,7 @@ route** — the live copilot is `app/demo/page.tsx` → `ReadingIntro`/`Workspac
 `AskLibbie`. Deleting the dead cluster also frees: `progress`, `tooltip`, `input`, `separator`
 (kept alive only by dead code) and re-opens `avatar`, `card`, `dropdown-menu`, `skeleton`,
 `table`, `tabs`（zero importers) as removable `components/ui/` primitives. Net ≈ **1,200+ dead
-lines** and removing them cannot change any rendered page. Re-run `npx tsc --noEmit` after.
+lines** and removing them cannot change any rendered page. Re-run `bunx tsc --noEmit` after.
 
 **1.1.2 Drop dead heap `zod`. 🟡**
 `libbie/package.json:26` lists `zod ^4.4.3` as a direct dep with **zero imports** in the app. It
@@ -298,8 +298,8 @@ cargo fmt --check && cargo clippy --all-targets -- -D warnings
 cargo test --lib
 
 # web + webview build
-cd ../libbie && npm run build
-cd ../desktop && npm run build
+cd ../libbie && bun run build
+cd ../desktop && bun run build
 ```
 
 - After **any** item in §1-§4 that touches an `import`/dependency: re-run the matching

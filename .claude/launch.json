@@ -3,14 +3,14 @@
   "configurations": [
     {
       "name": "libbie-desktop-web",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "desktop", "run", "dev"],
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["--cwd", "desktop", "run", "dev"],
       "port": 1420
     },
     {
       "name": "libbie-web",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "libbie", "run", "dev"],
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["--cwd", "libbie", "run", "dev"],
       "port": 3000
     }
   ]

@@ -13,7 +13,7 @@ Three things you can test, roughly in order of effort:
 
 ## What you'll need
 
-- Python 3.10+ for the engine, Node 20+ for the web and desktop UIs, and Rust 1.77+ if you want
+- Python 3.10+ for the engine, Bun 1.4+ (package manager and script runner) and Node 20+ for the web and desktop UIs, and Rust 1.77+ if you want
   to build the desktop app from source.
 - Optional, only for chatting in the desktop app: a `llama-server` binary plus a GGUF model, or
   an API key for a cloud provider.
@@ -39,8 +39,8 @@ cargo test --lib                               # expect 50 passing
 cargo fmt --check && cargo clippy --all-targets -- -D warnings
 
 # Web + desktop webview build
-cd ../../libbie && npm install && npm run build
-cd ../desktop && npm install && npm run build
+cd ../../libbie && bun install && bun run build
+cd ../desktop && bun install && bun run build
 ```
 
 If those pass you already know the build is healthy. The rest is about seeing it behave.
@@ -121,10 +121,10 @@ export LIBBIE_GITHUB_CLIENT_ID=<your OAuth app id>
 If you have Rust set up, run it as a real app:
 
 ```bash
-cd desktop && npm install && npm run app:dev
+cd desktop && bun install && bun run app:dev
 ```
 
-If you'd rather not build Tauri, you can open just the webview in a browser with `npm run dev`
+If you'd rather not build Tauri, you can open just the webview in a browser with `bun run dev`
 (http://localhost:1420). Most of the UI renders there, but the connectors, model download, and
 "load a graph file" button only work inside the real app, so they'll say "desktop app only" in
 browser mode. The knowledge graph still renders its bundled sample, which is handy for a quick
@@ -170,7 +170,7 @@ promise, so it's worth seeing it bite.
 ## Test the web demo
 
 ```bash
-cd libbie && npm install && npm run dev     # http://localhost:3000
+cd libbie && bun install && bun run dev     # http://localhost:3000
 ```
 
 Open `/demo`. It plays a short "reading your codebase" intro, then drops you into the workspace.

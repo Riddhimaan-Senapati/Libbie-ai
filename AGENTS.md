@@ -44,16 +44,16 @@ Default LLM backend is `mock` (deterministic, offline) so everything runs with n
 
 **Desktop (Rust + React):**
 ```bash
-cd desktop && npm install
-npm run app:dev        # the Tauri app (manages a local llama-server)
-npm run dev            # browser-dev of the webview only (http://localhost:1420)
+cd desktop && bun install
+bun run app:dev        # the Tauri app (manages a local llama-server)
+bun run dev            # browser-dev of the webview only (http://localhost:1420)
 # Rust core:
 cd src-tauri && cargo test --lib
 ```
 
 **Web (Next.js):**
 ```bash
-cd libbie && npm install && npm run dev   # http://localhost:3000  (/ and /demo)
+cd libbie && bun install && bun run dev   # http://localhost:3000  (/ and /demo)
 ```
 
 ## CI gates — run these BEFORE you push (this has bitten us twice)
@@ -65,7 +65,7 @@ cargo fmt --check
 cargo clippy --all-targets -- -D warnings     # warnings are ERRORS
 cargo test --lib
 # Web (libbie/ and desktop/):
-npm run build                                  # runs tsc --noEmit then the bundler
+bun run build                                  # runs tsc --noEmit then the bundler
 # Engine:
 ./.venv/Scripts/python -m pytest -q
 ```

@@ -9,8 +9,8 @@ drift as the repo moves.
 The work lands as three independent PRs, one per surface, each mergeable on its own:
 
 1. [`01-engine.md`](01-engine.md) — the Python provenance engine. Gate: `./.venv/Scripts/python -m pytest -q`.
-2. [`02-desktop.md`](02-desktop.md) — the Tauri app. Gates: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --lib`, `npm run build`.
-3. [`03-web.md`](03-web.md) — the Next.js site and shared demo data. Gate: `npm run build`.
+2. [`02-desktop.md`](02-desktop.md) — the Tauri app. Gates: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --lib`, `bun run build`.
+3. [`03-web.md`](03-web.md) — the Next.js site and shared demo data. Gate: `bun run build`.
 
 Merge order is engine, desktop, web. The engine has the strongest test net, so it carries the
 least risk per change.

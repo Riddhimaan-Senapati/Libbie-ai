@@ -223,28 +223,28 @@ core's addressable locations, not model output — this is the trust boundary.
 
 ## 6. Build & run
 
-Prereqocs: Node ≥ 20, Rust ≥ 1.77, a `llama-server` binary, and a GGUF model.
+Prereqocs: Bun ≥ 1.4, Node ≥ 20, Rust ≥ 1.77, a `llama-server` binary, and a GGUF model.
 
 ```bash
 cd desktop
-npm install
+bun install
 
 # stage a sub-1B model (staging machine; copy to the air-gapped host afterwards)
 hf download Qwen/Qwen2.5-0.5B-Instruct-GGUF \
   qwen2.5-0.5b-instruct-q4_k_m.gguf --local-dir ./models
 
 # run the full desktop app (spawns/manages llama-server itself)
-npm run app:dev          # = tauri dev
+bun run app:dev          # = tauri dev
 
 # build installers
-npm run app:build        # = tauri build
+bun run app:build        # = tauri build
 ```
 
 **Verify each milestone locally** (what was done here on Windows):
-- Frontend: `npx tsc --noEmit` (clean) and `npx vite build` (clean, fonts bundled).
+- Frontend: `bunx tsc --noEmit` (clean) and `bunx vite build` (clean, fonts bundled).
 - Engine: `llama-server -m models/<model>.gguf --host 127.0.0.1 --port 51820`; then
   `curl 127.0.0.1:51820/health` → `{"status":"ok"}`.
-- End-to-end UI: `npm run dev` and open `http://localhost:1420` — the browser-dev fallback
+- End-to-end UI: `bun run dev` and open `http://localhost:1420` — the browser-dev fallback
   talks directly to the loopback engine, so the copilot streams a real grounded answer with
   a dual citation. (The shipped app uses IPC instead of fetch.)
 
@@ -298,7 +298,7 @@ answers, embeddings.
 Windows `.exe` (NSIS) + `.msi` (WiX); macOS `.app` + `.dmg`; Linux `.deb` + `.rpm` +
 `.AppImage`. Metadata (publisher, category, copyright) and per-OS options (NSIS install
 mode, macOS `minimumSystemVersion`, deb `depends`) are set in `tauri.conf.json`. Build per
-OS on that OS (or via CI runners) with `npm run app:build` — Tauri does not cross-compile
+OS on that OS (or via CI runners) with `bun run app:build` — Tauri does not cross-compile
 installers. Signing (Windows Authenticode, macOS notarization) is wired by adding the
 relevant `bundle.windows.certificateThumbprint` / `bundle.macOS.signingIdentity` in CI; the
 build here is unsigned.
