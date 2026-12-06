@@ -30,6 +30,21 @@ cloud API key you choose. Grab the installer for your OS from the latest release
 > build yet, so you can build one yourself with `cd desktop && bun run app:build` (see
 > [`desktop/README.md`](desktop/README.md)).
 
+**Verify your download.** Each release includes a `SHA384SUMS` file with SHA-384 checksums of
+every installer. Put it in the same folder as the installer and run the check for your OS:
+
+```bash
+sha384sum -c SHA384SUMS --ignore-missing     # Linux
+shasum -a 384 -c SHA384SUMS --ignore-missing # macOS
+```
+
+```powershell
+Get-FileHash -Algorithm SHA384 <file>  # Windows: compare the hash with the matching line in SHA384SUMS
+```
+
+These checksums come from the same GitHub Release as the installers, so they catch corrupted
+downloads and mirror problems. They are not a signature and do not prove who built the file.
+
 After installing, open **Settings** to pick how you want to run: a local model, a cloud
 provider, or a repo pulled straight from GitHub. Details below.
 

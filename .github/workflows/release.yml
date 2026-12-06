@@ -67,3 +67,33 @@ jobs:
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
+
+  # Publish SHA-384 checksums (CNSA-approved hash) for every installer on the
+  # release, as SHA384SUMS. Runs after all platform builds have uploaded their
+  # assets. Skipped for manual runs that have no tag.
+  checksums:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ github.ref_name }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - name: Download release assets
+        run: |
+          mkdir -p dist
+          gh release download "$TAG" --dir dist --repo "$GITHUB_REPOSITORY"
+          # Never hash a stale or partial checksum file from a previous run.
+          rm -f dist/SHA384SUMS
+
+      - name: Compute SHA-384 checksums
+        run: |
+          cd dist
+          sha384sum -- * > SHA384SUMS
+          cat SHA384SUMS
+
+      - name: Upload SHA384SUMS to the release
+        run: gh release upload "$TAG" dist/SHA384SUMS --clobber --repo "$GITHUB_REPOSITORY"
